@@ -1,0 +1,103 @@
+﻿@model CustomerManagement.Model.Customer
+
+@{
+    ViewData["Title"] = "Customer Details";
+}
+
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Customer Details</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th>Customer ID</th>
+                            <td>@Model.CustomerId</td>
+                        </tr>
+
+                        <tr>
+                            <th>Customer Name</th>
+                            <td>@Model.CustomerName</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>@Model.Email</td>
+                        </tr>
+
+                        <tr>
+                            <th>Age</th>
+                            <td>@Model.Age</td>
+                        </tr>
+
+                        <tr>
+                            <th>City</th>
+                            <td>
+                                <span class="badge bg-info text-dark">
+                                    @Model.City
+                                </span>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                    <div class="d-flex flex-wrap justify-content-between gap-2">
+
+                        <a href="/home/index"
+                           class="btn btn-secondary">
+                            Back to List
+                        </a>
+
+                        @* Details page ka already loaded data Edit action ko POST hoga *@
+                        <form asp-controller="Customer"
+                              asp-action="EditFromDetails"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            @* Customer ki existing values hidden fields mein bheji ja rahi hain *@
+                            <input type="hidden" asp-for="CustomerId" />
+                            <input type="hidden" asp-for="CustomerName" />
+                            <input type="hidden" asp-for="Email" />
+                            <input type="hidden" asp-for="Age" />
+                            <input type="hidden" asp-for="City" />
+
+                            <button type="submit" class="btn btn-warning">
+                                ✏️ Edit Customer
+                            </button>
+
+                        </form>
+
+                        <a href="/Customer/Create"
+                           class="btn btn-success">
+                            + Add New Customer
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>

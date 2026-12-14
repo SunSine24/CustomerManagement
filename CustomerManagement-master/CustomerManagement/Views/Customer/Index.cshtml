@@ -1,0 +1,81 @@
+﻿@model List<CustomerManagement.Model.Customer>
+
+@{
+    ViewData["Title"] = "Customer List";
+}
+
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Customer List</h3>
+
+            <a href="/Customer/Create" class="btn btn-light">
+                + Add Customer
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover table-striped align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Age</th>
+                            <th>City</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var customer in Model)
+                        {
+                            <tr>
+                                <td>@customer.CustomerId</td>
+                                <td class="fw-bold">@customer.CustomerName</td>
+                                <td>@customer.Email</td>
+                                <td>@customer.Age</td>
+                                <td>
+                                    <span class="badge bg-info text-dark">
+                                        @customer.City
+                                    </span>
+                                </td>
+                                <td>
+                                    <a asp-action="Details"
+                                       asp-route-id="@customer.CustomerId"
+                                       class="btn btn-sm btn-success">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="card-footer text-muted">
+            Total Customers: @Model.Count
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+```

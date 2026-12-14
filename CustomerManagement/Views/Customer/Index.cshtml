@@ -1,0 +1,239 @@
+﻿@* Model declaration: Controller se Customer objects ki List receive hoti hai *@
+@model List<CustomerManagement.Model.Customer>
+
+@{
+    // Browser tab mein page ka title set karta hai
+    ViewData["Title"] = "Customer List";
+}
+
+@* HTML head section: External CSS file connect karne ke liye *@
+<head>
+    @* Bootstrap 5.3.9 CSS CDN se load hoti hai *@
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+
+@* container = content ko proper width aur center alignment deta hai
+   mt-5 = top se margin deta hai *@
+<div class="container mt-5">
+
+    @* card = content ko card design mein show karta hai
+       shadow = card ke around shadow deta hai *@
+    <div class="card shadow">
+
+        @* card-header = card ka heading section
+           bg-primary = blue background
+           text-white = white text
+           d-flex = flexbox enable
+           justify-content-between = dono elements ke beech space
+           align-items-center = vertically center alignment *@
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+
+            @* Customer List heading show karta hai *@
+            <h3 class="mb-0">Customer List</h3>
+
+            @* Url.Action() Controller aur Action ke according URL generate karta hai
+               Create = Action method
+               Customer = Controller name *@
+            <a href="@Url.Action("Create", "Customer")"
+               class="btn btn-light">
+                @* Button par Add Customer text show hoga *@
+                + Add Customer
+            </a>
+
+        </div>
+
+
+        @* Search form: GET method se search request bhejta hai
+           action = form submit hone par /home/index URL open hoga
+           mb-3 = bottom margin *@
+        <form method="get" action="/home/index" class="mb-3">
+            @* Input aur buttons ko ek group mein show karta hai *@
+            <div class="input-group">
+
+                @* Search input field
+                   type=text = text input
+                   name=search = Controller ke search parameter se connect
+                   value = ViewBag se previous search value show
+                   form-control = Bootstrap styling
+                   placeholder = input ke andar hint *@
+                <input type="text"
+                       name="search"
+                       value="@ViewBag.Search"
+                       class="form-control"
+                       placeholder="Search by Name, Email or City..." />
+
+                @* Submit button form ko submit karta hai
+                   Isse GET request Controller ke Index action tak jaati hai *@
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+
+                @* Clear button search value clear karne ke liye
+                   /home/index par redirect karta hai bina search parameter ke *@
+                <a href="/home/index" class="btn btn-secondary">
+                    Clear
+                </a>
+
+            </div>
+        </form>
+
+
+
+
+
+        @* card-body = card ka main content section *@
+        <div class="card-body">
+
+
+            @* TempData["Success"] check karta hai ki success message available hai ya nahi
+               != null ka matlab value null nahi honi chahiye *@
+            @if (TempData["Success"] != null)
+            {
+                @* Success message ko green Bootstrap alert mein show karta hai *@
+                <div class="alert alert-success">
+                    @* Controller se aaya success message display karta hai *@
+                    @TempData["Success"]
+                </div>
+            }
+
+
+
+
+            @* Table ko responsive banata hai
+               Small screen par horizontal scrolling allow karta hai *@
+            <div class="table-responsive">
+
+                @* table = Bootstrap table
+                   table-bordered = borders show
+                   table-hover = mouse le jaane par row highlight
+                   table-striped = alternate rows par background
+                   align-middle = content vertically center *@
+                <table class="table table-bordered table-hover table-striped align-middle">
+
+                    @* Table ka heading section
+                       table-dark = dark background *@
+                    <thead class="table-dark">
+                        <tr>
+                            @* Table ke column headings *@
+                            <th>Customer ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Age</th>
+                            <th>City</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    @* Table ka body section: Customer records yahan show honge *@
+                    <tbody>
+
+                        @* Check karta hai ki Model null nahi hai
+                           aur Model mein kam se kam ek customer available hai *@
+                        @if (Model != null && Model.Any())
+                        {
+                            @* foreach = Model ki har Customer entry ko ek-ek karke read karta hai
+                               customer = current Customer object *@
+                            @foreach (var customer in Model)
+                            {
+                                @* Har customer ke liye ek new table row create hoti hai *@
+                                <tr>
+                                    @* Customer ki ID show karta hai *@
+                                    <td>@customer.CustomerId</td>
+
+                                    @* Customer Name ko bold text mein show karta hai
+                                       fw-bold = Bootstrap bold font class *@
+                                    <td class="fw-bold">
+                                        @customer.CustomerName
+                                    </td>
+
+                                    @* Customer Email show karta hai *@
+                                    <td>@customer.Email</td>
+
+                                    @* Customer Age show karta hai *@
+                                    <td>@customer.Age</td>
+
+                                    @* Customer City ko badge design mein show karta hai *@
+                                    <td>
+                                        @* badge = small label
+                                           bg-info = light blue background
+                                           text-dark = dark text *@
+                                        <span class="badge bg-info text-dark">
+                                            @customer.City
+                                        </span>
+                                    </td>
+
+                                    @* Action column: View Details aur Edit buttons *@
+                                    <td>
+                                        @* Details action ka URL generate karta hai
+                                           Customer = Controller
+                                           Details = Action method
+                                           new { id = customer.CustomerId } = current customer ki ID pass karta hai
+                                           btn-sm = small button
+                                           btn-success = green button *@
+                                        <a href="@Url.Action("Details", "Customer", new { id = customer.CustomerId })"
+                                           class="btn btn-sm btn-success">
+                                            View Details
+                                        </a>
+
+                                        @* Index se Edit ke liye existing GET action call hoga
+                                           Current customer ki ID Edit action ko bhejta hai
+                                           btn-warning = yellow button *@
+                                        <a href="@Url.Action("Edit", "Customer", new { id = customer.CustomerId })"
+                                           class="btn btn-sm btn-warning">
+                                            ✏️ Edit
+                                        </a>
+
+
+                                        <a href="@Url.Action("Delete", "Customer", new { id = customer.CustomerId })"
+                                           class="btn btn-sm btn-danger">
+                                            Delete
+                                        </a>
+
+
+                                    </td>
+
+
+
+                                </tr>
+                            }
+                        }
+                        @* Agar Model null hai ya usmein koi customer nahi hai *@
+                        else
+                        {
+                            @* Ek row show hogi jisme No Customers Found message hoga *@
+                            <tr>
+                                @* colspan=6 ka matlab ye cell 6 columns cover karega
+                                   text-center = center alignment
+                                   text-muted = grey text *@
+                                <td colspan="6" class="text-center text-muted">
+                                    No Customers Found
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        @* card-footer = card ka bottom section
+           text-muted = grey text *@
+        <div class="card-footer text-muted">
+
+            @* Model?.Count = Model null nahi hai to customers ki total count
+               ?? 0 = Model null hone par 0 show karega *@
+            Total Customers: @(Model?.Count ?? 0)
+        </div>
+
+    </div>
+
+</div>
+
+@* Bootstrap JavaScript CDN load karta hai
+   Bootstrap ke interactive components ke liye use hota hai *@
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
